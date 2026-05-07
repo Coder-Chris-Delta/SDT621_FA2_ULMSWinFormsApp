@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using ULMSWinFormsApp.Models;
 
 namespace ULMSWinFormsApp.Forms
 {
@@ -22,9 +23,12 @@ namespace ULMSWinFormsApp.Forms
             string studentId = txtReportStudentId.Text;
 
             // Intentional poor performance simulation
-            Thread.Sleep(4000);
+           //Removed Thread.Sleep(4000) for purposly slowing the time of generation
 
             StringBuilder report = new StringBuilder();
+            DataStore.Marks.TryGetValue(studentId, out MarkRecord reportMarks);
+            DataStore.Enrollments.TryGetValue(studentId, out Enrollment enrol);
+
 
             report.AppendLine("===== ULMS REPORT =====");
             report.AppendLine("Report Type: " + reportType);
@@ -34,16 +38,17 @@ namespace ULMSWinFormsApp.Forms
 
             if (reportType == "Student Summary Report")
             {
-                report.AppendLine("Student Name: John Doe");
-                report.AppendLine("Programme: Software Engineering");
-                report.AppendLine("Status: Active");
+               
+                report.AppendLine($"Student Name: {reportMarks?.StudentName}");
+                report.AppendLine($"Programme: {enrol?.CourseName} ");
+                report.AppendLine($"Status: {reportMarks?.ResultStatus}");
             }
             else if (reportType == "Marks Report")
             {
-                report.AppendLine("Subject 1: 78");
-                report.AppendLine("Subject 2: 65");
-                report.AppendLine("Subject 3: 80");
-                report.AppendLine("Average: 169");
+                report.AppendLine($"Subject 1: {reportMarks?.Subject1}");
+                report.AppendLine($"Subject 2: {reportMarks?.Subject2}");
+                report.AppendLine($"Subject 3: {reportMarks?.Subject3}");
+                report.AppendLine($"Average: {reportMarks?.Average}");
             }
             else if (reportType == "Enrollment Report")
             {

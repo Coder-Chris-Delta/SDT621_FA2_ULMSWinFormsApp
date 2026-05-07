@@ -29,6 +29,8 @@ namespace ULMSWinFormsApp.Forms
                 Programme = cmbProgramme.Text
             };
 
+            DataStore.Students[student.StudentId] = student; 
+
             txtStudentOutput.Text =
                 "Student saved successfully!" + Environment.NewLine +
                 "Student ID: " + student.StudentId + Environment.NewLine +

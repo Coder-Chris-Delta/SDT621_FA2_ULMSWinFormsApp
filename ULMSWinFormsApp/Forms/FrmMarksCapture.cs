@@ -21,6 +21,58 @@ namespace ULMSWinFormsApp.Forms
             // Intentional weak validation and faulty average logic for testing purposes
             MarkRecord record = new MarkRecord();
 
+            if (!int.TryParse(txtSubject1.Text, out int mark1))
+            {
+                MessageBox.Show("Please enter a valid number for mark 1!",
+                   "Invalid Input",
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning);
+                return;
+            }
+            if (mark1 < 0 || mark1 > 100)
+            {
+                MessageBox.Show("Please enter a number in the range from 0 to 100",
+                    "Invalid Input", 
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!int.TryParse(txtSubject2.Text, out int mark2))
+            {
+                MessageBox.Show("Please enter a valid number for mark 2!",
+                   "Invalid Input",
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (mark2 < 0 || mark2 > 100)
+            {
+                MessageBox.Show("Please enter a number in the range from 0 to 100",
+                    "Invalid Input",
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!int.TryParse(txtSubject3.Text, out int mark3))
+            {
+                MessageBox.Show("Please enter a valid number for mark 3!",
+                   "Invalid Input",
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning);
+                return;
+            }
+            if (mark3 < 0 || mark3 > 100)
+            {
+                MessageBox.Show("Please enter a number in the range from 0 to 100",
+                    "Invalid Input",
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Warning);
+                return;
+            }
+
             record.StudentId = txtMarkStudentId.Text;
             record.StudentName = txtMarkStudentName.Text;
             record.Subject1 = Convert.ToDouble(txtSubject1.Text);
@@ -28,7 +80,7 @@ namespace ULMSWinFormsApp.Forms
             record.Subject3 = Convert.ToDouble(txtSubject3.Text);
 
             // Intentional faulty calculation
-            record.Average = record.Subject1 + record.Subject2 + record.Subject3 / 3;
+            record.Average = (record.Subject1 + record.Subject2 + record.Subject3) / 3;
 
             if (record.Average >= 50)
             {
@@ -39,6 +91,8 @@ namespace ULMSWinFormsApp.Forms
                 record.ResultStatus = "FAIL";
             }
 
+            DataStore.Marks[record.StudentId] = record; 
+
             txtMarksOutput.Text =
                 "Marks processed successfully!" + Environment.NewLine +
                 "Student ID: " + record.StudentId + Environment.NewLine +
@@ -46,7 +100,7 @@ namespace ULMSWinFormsApp.Forms
                 "Subject 1: " + record.Subject1 + Environment.NewLine +
                 "Subject 2: " + record.Subject2 + Environment.NewLine +
                 "Subject 3: " + record.Subject3 + Environment.NewLine +
-                "Average: " + record.Average + Environment.NewLine +
+                "Average: " + Math.Round(record.Average,2)+ Environment.NewLine +
                 "Final Result: " + record.ResultStatus;
         }
 
